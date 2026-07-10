@@ -1,22 +1,22 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { RedisService } from '../redis/redis.service';
-import { CreateTaskDto } from './dto/create-task.dto';
-import { UpdateTaskDto } from './dto/update-task.dto';
+import { CreateBookDto } from './dto/create-book.dto';
+import { UpdateBookDto } from './dto/update-book.dto';
 
-const LIST_CACHE_KEY = 'tasks:list';
+const LIST_CACHE_KEY = 'books:list';
 
 @Injectable()
-export class TasksService {
+export class BooksService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly redis: RedisService,
   ) {}
 
-  async create(dto: CreateTaskDto) {
-    const task = await this.prisma.task.create({ data: dto });
+  async create(dto: CreateBookDto) {
+    const book = await this.prisma.book.create({ data: dto });
     await this.redis.del(LIST_CACHE_KEY); // la lista cambió → invalida
-    return task;
+    return book;
   }
 
   async findAll() {
@@ -25,31 +25,31 @@ export class TasksService {
     if (cached) return cached;
 
     // 2) no está → base de datos
-    const tasks = await this.prisma.task.findMany({
+    const books = await this.prisma.book.findMany({
       orderBy: { createdAt: 'desc' },
     });
 
     // 3) guarda para la próxima (30 segundos)
-    await this.redis.set(LIST_CACHE_KEY, tasks, 30);
-    return tasks;
+    await this.redis.set(LIST_CACHE_KEY, books, 30);
+    return books;
   }
 
   async findOne(id: string) {
-    const task = await this.prisma.task.findUnique({ where: { id } });
-    if (!task) throw new NotFoundException(`Task ${id} no existe`);
-    return task;
+    const book = await this.prisma.book.findUnique({ where: { id } });
+    if (!book) throw new NotFoundException(`Book ${id} no existe`);
+    return book;
   }
 
-  async update(id: string, dto: UpdateTaskDto) {
+  async update(id: string, dto: UpdateBookDto) {
     await this.findOne(id); // 404 si no existe
-    const task = await this.prisma.task.update({ where: { id }, data: dto });
+    const book = await this.prisma.book.update({ where: { id }, data: dto });
     await this.redis.del(LIST_CACHE_KEY);
-    return task;
+    return book;
   }
 
   async remove(id: string) {
     await this.findOne(id);
-    await this.prisma.task.delete({ where: { id } });
+    await this.prisma.book.delete({ where: { id } });
     await this.redis.del(LIST_CACHE_KEY);
     return { deleted: true };
   }

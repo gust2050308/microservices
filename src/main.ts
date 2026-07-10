@@ -11,8 +11,8 @@ async function bootstrap() {
 
   // ← NUEVO: generar documento OpenAPI
   const config = new DocumentBuilder()
-    .setTitle('Tasks Service')
-    .setDescription('API de tareas con PostgreSQL + Redis')
+    .setTitle('Books Service')
+    .setDescription('API de libros con PostgreSQL + Redis')
     .setVersion('1.0')
     .build();
 
