@@ -10,19 +10,26 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.UpdateTaskDto = void 0;
+const openapi = require("@nestjs/swagger");
+const swagger_1 = require("@nestjs/swagger");
 const class_validator_1 = require("class-validator");
 class UpdateTaskDto {
     title;
     done;
+    static _OPENAPI_METADATA_FACTORY() {
+        return { title: { required: false, type: () => String, minLength: 1 }, done: { required: false, type: () => Boolean } };
+    }
 }
 exports.UpdateTaskDto = UpdateTaskDto;
 __decorate([
+    (0, swagger_1.ApiPropertyOptional)({ example: 'Comprar leche deslactosada' }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.MinLength)(1),
     __metadata("design:type", String)
 ], UpdateTaskDto.prototype, "title", void 0);
 __decorate([
+    (0, swagger_1.ApiPropertyOptional)({ example: true }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsBoolean)(),
     __metadata("design:type", Boolean)

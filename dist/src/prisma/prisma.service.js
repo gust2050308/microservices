@@ -13,7 +13,7 @@ exports.PrismaService = void 0;
 const common_1 = require("@nestjs/common");
 const config_1 = require("@nestjs/config");
 const adapter_pg_1 = require("@prisma/adapter-pg");
-const client_1 = require("@prisma/client");
+const client_1 = require(".prisma/client");
 let PrismaService = class PrismaService extends client_1.PrismaClient {
     constructor(config) {
         const adapter = new adapter_pg_1.PrismaPg({
